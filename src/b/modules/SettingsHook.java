@@ -36,7 +36,11 @@ public class SettingsHook implements BaseHook, InvocationHandler {
   private static final String FAKE_BOOT_COUNT = "43";
 
   private static final Set<String> ALLOWLIST = new HashSet<>(
-      Arrays.asList("com.spotify.music"));
+      Arrays.asList(
+        "com.spotify.music",
+        "com.instagram.android"
+      )
+    );
 
   private static String currentPackageName = "unknown";
 
