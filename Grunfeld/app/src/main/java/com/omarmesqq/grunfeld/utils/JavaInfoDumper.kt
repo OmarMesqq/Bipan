@@ -6,6 +6,7 @@ import android.content.Context
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.media.MediaDrm
+import android.net.Uri
 import android.net.wifi.WifiInfo
 import android.net.wifi.WifiManager
 import android.provider.Settings
@@ -19,7 +20,11 @@ import java.lang.String.format
 import java.lang.reflect.Method
 import java.net.NetworkInterface
 import java.util.UUID
+import androidx.core.net.toUri
+import java.lang.Long.toHexString
 
+private const val URI_GSF_CONTENT_PROVIDER = "content://com.google.android.gsf.gservices"
+private const val ID_KEY = "android_id"
 private var ifaces: List<NetworkInterface>? = null
 suspend fun getNetworkInterfaces(): List<NetworkInterface>? {
     if (ifaces != null) {
@@ -96,6 +101,20 @@ fun getSsaid(cr: ContentResolver): String {
     val ssaid = Settings.Secure.getString(cr, Settings.Secure.ANDROID_ID)
     return ssaid
 }
+
+fun getGsfId(cr: ContentResolver): String? {
+    val uri = URI_GSF_CONTENT_PROVIDER.toUri()
+    val params = arrayOf(ID_KEY)
+    return try {
+        cr.query(uri, null, null, params, null)!!.use { cursor ->
+            check(cursor.moveToFirst() && cursor.columnCount >= 2)
+            toHexString(cursor.getString(1).toLong())
+        }
+    } catch (_: Exception) {
+        null
+    }
+}
+
 
 fun runtimeExecWithCmdArray(cmdarray: Array<String>): String {
     val sb = StringBuilder()
