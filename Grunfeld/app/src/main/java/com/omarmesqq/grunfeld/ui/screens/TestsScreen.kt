@@ -62,6 +62,7 @@ import com.omarmesqq.grunfeld.utils.openFileKt
 import com.omarmesqq.grunfeld.utils.runtimeExecWithCmd
 import com.omarmesqq.grunfeld.utils.runtimeExecWithCmdArray
 import com.omarmesqq.grunfeld.viewmodel.MainViewModel
+import kotlinx.coroutines.flow.forEach
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.net.NetworkInterface
@@ -158,6 +159,7 @@ fun TestsScreen(mvm: MainViewModel) {
         item {
             SectionHeader("DEVICE IDENTIFIERS")
             DeviceIdAssertions(mvm)
+            GsfIdAssertion(mvm)
         }
 
         item {
@@ -296,6 +298,22 @@ private fun SettingsAssertions(mvm: MainViewModel) {
 
     fields.forEach {
         AssertionResult(it.label, it.value, it.expectedValue)
+    }
+}
+
+@Composable
+private fun GsfIdAssertion(mvm: MainViewModel) {
+    val gsfId = mvm.gsfId.collectAsState().value
+    if (gsfId != null) {
+        Text(
+            text = "LEAK: Got GSF ID: $gsfId",
+            color = Color.Red
+        )
+    } else {
+        Text(
+            text = "Success: GSF ID cannot be extracted",
+            color = Color.Green
+        )
     }
 }
 
