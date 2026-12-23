@@ -3,8 +3,6 @@ plugins {
     alias(libs.plugins.android.application)
     // Compose plugin
     alias(libs.plugins.compose.compiler)
-    // Kotlin Symbol Processing
-    id("com.google.devtools.ksp")
 }
 
 android {
@@ -18,7 +16,7 @@ android {
         minSdk = 26
         targetSdk = 37
         versionCode = 1
-        versionName = "1.1.2"
+        versionName = "1.2.0"
 
         ndk {
             //noinspection ChromeOsAbiSupport
@@ -83,8 +81,9 @@ dependencies {
     // Compose plugin
     implementation(platform(libs.androidx.compose.bom))
 
-    // Custom
+    // Splash
     implementation(libs.androidx.core.splashscreen)
+    // KV persistence
     implementation(libs.androidx.datastore.preferences)
 
     // Compose app
@@ -100,10 +99,6 @@ dependencies {
 
     // Android is dying...
     implementation(libs.freeDroidWarn)
-
-    // SQLite abstraction layer
-    implementation(libs.androidx.room3.runtime)
-    ksp(libs.androidx.room3.compiler)
 
     "leakCanaryImplementation"(libs.leakcanary.android)
 }

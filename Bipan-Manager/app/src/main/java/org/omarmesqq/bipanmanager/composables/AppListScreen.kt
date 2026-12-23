@@ -330,6 +330,21 @@ private fun StatusPills(item: AppListItem) {
                 cs.onSecondaryContainer
             )
         }
+        if (item is AppListItem.Installed && item.app.isEnabled) {
+            StatusPill(
+                "Enabled",
+                Icons.Outlined.Check,
+                Color.Green,
+                Color.Black
+            )
+        } else if (item is AppListItem.Installed && !item.app.isEnabled) {
+            StatusPill(
+                "Disabled",
+                Icons.Outlined.Close,
+                Color.Red,
+                Color.White
+            )
+        }
     }
 }
 

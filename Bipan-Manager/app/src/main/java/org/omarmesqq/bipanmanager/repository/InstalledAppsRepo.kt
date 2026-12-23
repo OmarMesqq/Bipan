@@ -14,7 +14,8 @@ class InstalledAppsRepo(private val initParams: InstalledAppsRepoInitParams) {
                     appInfo.packageName,
                     appInfo.loadLabel(pm).toString(),
                     appInfo.loadIcon(pm),
-                    (appInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0
+                    (appInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0,
+                    isEnabled = appInfo.enabled
                 )
             }
             .sortedBy { it.label.lowercase() }
