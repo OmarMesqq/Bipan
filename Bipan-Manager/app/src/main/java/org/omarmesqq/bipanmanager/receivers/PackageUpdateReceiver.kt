@@ -8,8 +8,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.omarmesqq.bipanmanager.MainApplication
-import org.omarmesqq.bipanmanager.data.MAGISK_PACKAGE_NAME
-import org.omarmesqq.bipanmanager.data.PACKAGE_NAME
+import org.omarmesqq.bipanmanager.data.UNTARGETED_PACKAGES
 import org.omarmesqq.bipanmanager.singletons.Darwin.jotd
 import org.omarmesqq.bipanmanager.singletons.Darwin.jote
 import org.omarmesqq.bipanmanager.singletons.Darwin.joti
@@ -37,7 +36,7 @@ class PackageUpdateReceiver : BroadcastReceiver() {
                     return
                 }
 
-                if (packageName == PACKAGE_NAME || packageName == MAGISK_PACKAGE_NAME) {
+                if (packageName in UNTARGETED_PACKAGES) {
                     return
                 }
                 jotd("New app: $packageName", TAG)

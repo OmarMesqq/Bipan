@@ -20,6 +20,7 @@ import org.omarmesqq.bipanmanager.data.InstalledApp
 import org.omarmesqq.bipanmanager.data.MAGISK_PACKAGE_NAME
 import org.omarmesqq.bipanmanager.data.MainViewModelInitParams
 import org.omarmesqq.bipanmanager.data.PACKAGE_NAME
+import org.omarmesqq.bipanmanager.data.UNTARGETED_PACKAGES
 import org.omarmesqq.bipanmanager.interfaces.AppListItem
 import org.omarmesqq.bipanmanager.repository.BrokerProcess
 import org.omarmesqq.bipanmanager.singletons.Darwin.jotd
@@ -67,10 +68,10 @@ class MainViewModel(private val initParams: MainViewModelInitParams) : ViewModel
                 .map(AppListItem::Orphaned)
 
             val installed = apps
-                .filterNot { it.packageName == PACKAGE_NAME }
-                .filterNot { it.packageName == MAGISK_PACKAGE_NAME }
+                .filter { it.packageName !in UNTARGETED_PACKAGES }
                 .map { AppListItem.Installed(it, isJailed = it.packageName in targets) }
                 .sortedByDescending { it.isJailed }
+
             orphans + droidGuard + installed
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
@@ -82,7 +83,7 @@ class MainViewModel(private val initParams: MainViewModelInitParams) : ViewModel
                     val rootShellRepo = initParams.rootShellRepo
 
                     // App can't work without root so check this first
-                    _rootShell.value = rootShellRepo.buildAndGetFirstShell()
+                    _rootShell.value = rootShellRepo.getRootShell()
 
                     // Create default targets if it's a fresh install
                     val firstLaunch = dsRepo.isFirstLaunchFlow.first()

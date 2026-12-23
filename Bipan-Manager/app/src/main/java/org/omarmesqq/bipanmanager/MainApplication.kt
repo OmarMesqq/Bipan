@@ -13,6 +13,7 @@ import android.os.StrictMode.ThreadPolicy
 import android.os.StrictMode.VmPolicy
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
+import com.topjohnwu.superuser.Shell
 import org.omarmesqq.bipanmanager.receivers.PackageUpdateReceiver
 import org.omarmesqq.bipanmanager.singletons.Darwin
 import org.omarmesqq.bipanmanager.singletons.Darwin.jotd
@@ -25,8 +26,9 @@ import kotlin.system.exitProcess
 private const val TAG = "MainApplication"
 
 class MainApplication : Application() {
-
     val appContainer = AppContainer(this)
+    var shellInitialized = false
+        private set
 
     private val anrExecutor = Executors.newSingleThreadExecutor { r ->
         Thread(r, "anr-warning").apply { priority = Thread.MAX_PRIORITY }
@@ -66,7 +68,22 @@ class MainApplication : Application() {
             enableStrictMode()
         }
 
+        buildAndGetFirstShell()
         registerPackageAddedReceiver()
+    }
+
+    private fun buildAndGetFirstShell(): Shell {
+        if (shellInitialized) {
+            return appContainer.rootShellRepo.getRootShell()
+        }
+        Shell.enableVerboseLogging = BuildConfig.DEBUG || BuildConfig.PROFILE
+        Shell.setDefaultBuilder(
+            Shell.Builder.create()
+                .setFlags(Shell.FLAG_MOUNT_MASTER)
+                .setTimeout(10)
+        )
+        shellInitialized = true
+        return Shell.getShell()
     }
 
     private fun registerPackageAddedReceiver() {
@@ -98,7 +115,6 @@ class MainApplication : Application() {
         // Large allocations with the UI should be released
         else if (level >= TRIM_MEMORY_UI_HIDDEN) {
             jotd("onTrimMemory: no longer showing UI", TAG)
-            appContainer.rootShellRepo.releaseShell()
         } else {
             jotw("onTrimMemory: unexpected level: $level", TAG)
         }
