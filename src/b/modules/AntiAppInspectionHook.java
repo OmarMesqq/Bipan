@@ -545,9 +545,6 @@ public class AntiAppInspectionHook implements BaseHook, InvocationHandler {
               ? (String) args[0]
               : null;
 
-          if (selfPackageName.equals("com.whatsapp") && pkg.equals("com.waenhancer")) {
-            return method.invoke(originalPM, args);
-          }
           if (selfPackageName.equals("com.instagram.android") && pkg.equals("io.github.somilkhan.instaeclipse2")) {
             return method.invoke(originalPM, args);
           }
