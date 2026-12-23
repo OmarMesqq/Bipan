@@ -328,7 +328,12 @@ private fun StatusPills(item: AppListItem) {
             )
         }
         if (item.isJailed) {
-            StatusPill("Jailed", Icons.Outlined.Lock, cs.primaryContainer, cs.onPrimaryContainer)
+            StatusPill(
+                "Jailed",
+                Icons.Outlined.Lock,
+                cs.primaryContainer,
+                cs.onPrimaryContainer
+            )
         }
         if (item is AppListItem.Installed && item.app.isSystemApp) {
             StatusPill(
@@ -338,20 +343,23 @@ private fun StatusPills(item: AppListItem) {
                 cs.onSecondaryContainer
             )
         }
-        if (item is AppListItem.Installed && item.app.isEnabled) {
-            StatusPill(
-                "Enabled",
-                Icons.Outlined.Check,
-                Color.Green,
-                Color.Black
-            )
-        } else if (item is AppListItem.Installed && !item.app.isEnabled) {
-            StatusPill(
-                "Disabled",
-                Icons.Outlined.Close,
-                Color.Red,
-                Color.White
-            )
+
+        if (item is AppListItem.Installed && item.isJailed) {
+            if (item.app.isEnabled) {
+                StatusPill(
+                    "Enabled",
+                    Icons.Outlined.Check,
+                    Color.Green,
+                    Color.Black
+                )
+            } else {
+                StatusPill(
+                    "Disabled",
+                    Icons.Outlined.Close,
+                    Color.Red,
+                    Color.White
+                )
+            }
         }
     }
 }
