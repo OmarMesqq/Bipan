@@ -45,6 +45,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import kotlinx.coroutines.launch
 import org.omarmesqq.bipanmanager.data.AppInitParams
 
@@ -60,18 +62,24 @@ fun BrokersScreen(initParams: AppInitParams) {
         mvm.fetchBipanBrokers()
     }
 
+    val refresh: () -> Unit = {
+        scope.launch {
+            isRefreshing = true
+            try {
+                mvm.fetchBipanBrokers()
+            } finally {
+                isRefreshing = false
+            }
+        }
+    }
+
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        refresh()
+    }
+
     PullToRefreshBox(
         isRefreshing = isRefreshing,
-        onRefresh = {
-            scope.launch {
-                isRefreshing = true
-                try {
-                    mvm.fetchBipanBrokers()
-                } finally {
-                    isRefreshing = false
-                }
-            }
-        },
+        onRefresh = refresh,
         modifier = Modifier.fillMaxSize()
     ) {
         if (brokers.isEmpty() && !isRefreshing) {
