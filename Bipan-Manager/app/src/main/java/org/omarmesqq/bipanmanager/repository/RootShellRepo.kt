@@ -20,21 +20,6 @@ data class BrokerProcess(
 )
 
 class RootShellRepo {
-    private var shellInitialized = false
-    fun buildAndGetFirstShell(): Shell {
-        if (shellInitialized) {
-            return getRootShell()
-        }
-        Shell.enableVerboseLogging = BuildConfig.DEBUG || BuildConfig.PROFILE
-        Shell.setDefaultBuilder(
-            Shell.Builder.create()
-                .setFlags(Shell.FLAG_MOUNT_MASTER)
-                .setTimeout(10)
-        )
-        shellInitialized = true
-        return Shell.getShell()
-    }
-
     fun getRootShell(): Shell {
         val sh = Shell.getCachedShell()
         if (sh != null && sh.isAlive) {

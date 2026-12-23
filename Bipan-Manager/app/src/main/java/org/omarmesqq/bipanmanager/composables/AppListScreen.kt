@@ -23,6 +23,7 @@ import androidx.compose.material.icons.outlined.Android
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.GppGood
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material.icons.outlined.Refresh
@@ -294,7 +295,7 @@ private fun TargetIcon(item: AppListItem) {
         )
 
         AppListItem.DroidGuard -> IconTile(
-            Icons.Outlined.Android,
+            Icons.Outlined.GppGood,
             "DroidGuard icon",
             MaterialTheme.colorScheme.secondaryContainer,
             MaterialTheme.colorScheme.onSecondaryContainer

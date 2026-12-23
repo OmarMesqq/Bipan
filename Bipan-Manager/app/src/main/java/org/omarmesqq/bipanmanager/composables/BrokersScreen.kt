@@ -92,10 +92,10 @@ fun BrokersScreen(initParams: AppInitParams) {
             ) {
                 item {
                     Text(
-                        "${brokers.size} running",
-                        style = MaterialTheme.typography.labelLarge,
+                        "${brokers.size} Brokers running",
+                        style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
+                        modifier = Modifier.padding(start = 8.dp, bottom = 8.dp)
                     )
                 }
                 items(brokers, key = { it.pid }) { bb ->
